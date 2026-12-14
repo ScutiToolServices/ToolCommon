@@ -1,6 +1,6 @@
 # ToolCommon
 
-`scuti_tool_common`: the admin page, caller tokens, live settings and saved model connections shared by the tool
+`scuti_tool_common`: the admin page, caller tokens, live settings and saved model connections (LocalRouter-compatible, OpenAI or Anthropic) shared by the tool
 services. It holds no model and no tool-specific setting. Python 3.12 or newer.
 
 ```bash
