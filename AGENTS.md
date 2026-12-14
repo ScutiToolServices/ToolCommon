@@ -6,7 +6,7 @@
 This file is the one instruction file for every coding agent; `CLAUDE.md` only imports it (`@AGENTS.md`). Edit this file, never `CLAUDE.md`.
 
 ## Commands
-- Test: `uv run pytest -q` (on this machine set `UV_CACHE_DIR=D:/User/.uv-cache`)
+- Test: `uv run pytest -q` (on this machine set `UV_CACHE_DIR=D:/.uv-cache`)
 
 ## Rules
 - Nothing tool-specific: no model, no tool name, no setting of one service.
