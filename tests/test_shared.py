@@ -10,11 +10,12 @@ import httpx
 from mcp.server.fastmcp import FastMCP
 from starlette.testclient import TestClient
 
+from admin_helpers import PASSWORD, ready_auth
 from scuti_tool_common.admin import Backends, Usage, mount_admin, register
 from scuti_tool_common.runtime import Config, Setting, with_saved_data_path
 from scuti_tool_common.tokens import TokenStore
 
-PW = {"X-Admin-Password": "pw"}
+PW = {"X-Admin-Password": PASSWORD}
 
 
 def app_with(tmp_path, **extra):
@@ -22,7 +23,7 @@ def app_with(tmp_path, **extra):
         return []
 
     mcp = FastMCP("t")
-    register(mcp, service="Test", admin_password="pw", usage=Usage(), backends=Backends(tmp_path / "b.json"),
+    register(mcp, service="Test", auth=ready_auth(tmp_path), usage=Usage(), backends=Backends(tmp_path / "b.json"),
              tokens=TokenStore(tmp_path / "tokens.json", "t_"), status=status, slots=[], **extra)
     return mcp.streamable_http_app()
 

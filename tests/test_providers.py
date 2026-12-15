@@ -4,11 +4,12 @@ import httpx
 from mcp.server.fastmcp import FastMCP
 from starlette.testclient import TestClient
 
+from admin_helpers import PASSWORD, ready_auth
 from scuti_tool_common.admin import Backends, Slot, Usage, register
 from scuti_tool_common.tokens import TokenStore
 
 REAL_CLIENT = httpx.AsyncClient
-PW = {"X-Admin-Password": "pw"}
+PW = {"X-Admin-Password": PASSWORD}
 
 
 def make(tmp_path):
@@ -20,7 +21,7 @@ def make(tmp_path):
 
     backends = Backends(tmp_path / "backends.json")
     mcp = FastMCP("t")
-    register(mcp, service="Test", admin_password="pw", usage=Usage(), backends=backends,
+    register(mcp, service="Test", auth=ready_auth(tmp_path), usage=Usage(), backends=backends,
              tokens=TokenStore(tmp_path / "tokens.json", "t_"), status=status,
              slots=[Slot("chat", "Chat", "help", probe, apis=("localrouter", "openai", "anthropic")),
                     Slot("plain", "Plain", "help", probe)])
