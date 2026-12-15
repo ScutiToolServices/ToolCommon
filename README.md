@@ -62,6 +62,7 @@ app.router.lifespan_context = lifespan
 | `admin` | `register` (the `/admin/*` routes), `mount_admin` (the page), `Backends`, `Slot`, `Usage`, `check`, `ProbeError` |
 | `admin_auth` | SQLite password hash, one-time setup with a log code, and password reset |
 | `tokens`, `middleware` | Hashed caller tokens; 401 and 429 on protected paths |
+| `internal_token` | `load_internal_token()` reads or creates the file named by `SERVICE_INTERNAL_TOKEN_FILE`; pass it to `TokenMiddleware(..., internal_token=...)` |
 | `runtime` | `Setting`, `Config`, `LiveSettings`, `load_env_file`, `with_saved_data_path` |
 | `identity` | `owner_from_context` for MCP tools |
 
